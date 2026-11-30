@@ -153,3 +153,73 @@ html[data-motion='off'] .reveal-enabled [data-reveal],html[data-motion='off'].re
     }
   }
 }
+
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #121625;
+    --paper-soft: #1c2234;
+    --paper-deep: #252c43;
+    --ink: #f5f6ff;
+    --ink-2: #d8dcef;
+    --muted: #c0c7dd;
+    --accent: #d4c5ff;
+    --accent-fg: #251c3a;
+    --accent-soft: #33304b;
+    --line: #556079;
+    --line-strong: #949fb9;
+    --glass-edge: #919bb480;
+    --pane: linear-gradient(132deg, #424860f0, #1e2538eb 53%, #303e52ed);
+    --glass: linear-gradient(135deg, #373e54f5, #202738eb);
+    --bevel: inset 1px 1px 1px #e0eaff45, inset -1px -1px 2px #9fb9db24;
+    --shadow: 0 12px 32px -16px #000b;
+  }
+
+  html[data-theme="dark"] .ambient {
+    background: radial-gradient(ellipse at 86% 17%, #383152, transparent 50%),
+      radial-gradient(ellipse at 12% 78%, #203e47, transparent 44%), var(--paper);
+  }
+  html[data-theme="dark"] .ambient span { opacity: .09; }
+
+  html[data-theme="dark"] :is(.site-header .header-inner, .nav.is-open,
+    .hero-artboard, .floating-note, .cta-panel, .discipline-list a, .project-card,
+    .case-meta, .case-side-inner, .v2-portrait-stage, .v2-profile-facts,
+    .v2-skill, .v2-email-block, .v2-channel, .v2-contact-cv, .v2-experiment,
+    .portrait-composition, .art-print) {
+    background: var(--pane);
+    border-color: var(--glass-edge);
+    box-shadow: var(--bevel), var(--shadow);
+  }
+
+  html[data-theme="dark"] :is(.work-index-hero, .project-case .case-hero,
+    .case-cover, .case-next, .creative-toolbox, .discipline-strip, .v2-skills-section,
+    .v2-contact-opening, .v2-lab-opening) {
+    background: linear-gradient(130deg, #302b45e8, #1d2937de);
+    border-color: var(--line);
+  }
+
+  html[data-theme="dark"] :is(.btn, .menu-toggle, .lang, .motion-toggle, .skip-link,
+    .ba-tag, .lightbox-close, .toast, .cta-circle, .scroll-cue, .note-icon, .toolbox-sculpture, .card-status,
+    .project-card .card-open, .project-card .card-number, .v2-experiment-status,
+    .v2-stack > li, .v2-portrait-sticker, .photo-album-nav a, .work-filters .filter) {
+    background: #2e364a;
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  html[data-theme="dark"] :is(.btn--ink, .lang a[aria-current=true],
+    .work-filters .filter[aria-pressed=true], .theme-toggle) {
+    background: #d4c5ff;
+    color: #251c3a;
+  }
+  html[data-theme="dark"] .filter span { opacity: 1; }
+  html[data-theme="dark"] .v2-contact-opening .btn--ghost { background: #30384a; color: var(--ink); }
+  html[data-theme="dark"] ::selection { background: #c8b6fb; color: #161523; }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    html[data-theme="dark"] { --pane: #202637; --glass: #202637; }
+  }
+  @media (max-width: 420px) {
+    .header-controls { gap: .25rem; }
+    .site-header .header-inner { gap: .4rem; padding-inline: .65rem; }
+    .brand-wordmark { display: none; }
+  }
+}
