@@ -56,8 +56,31 @@ const ogImage = `${siteUrl}${og ?? '/assets/og.png'}`;
     <meta name="twitter:image" content={ogImage} />
 
     <meta name="theme-color" content="#f6f7fb" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <script is:inline>
+      if (!window.dandieThemeReady) {
+        window.dandieThemeReady = true;
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        let choice;
+        try { choice = localStorage.getItem('dandie-theme'); } catch {}
+        function apply(doc) {
+          const dark = choice === 'dark' || (choice !== 'light' && system.matches);
+          doc.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#121625' : '#f6f7fb');
+          doc.querySelector('[data-theme-toggle]')?.setAttribute('aria-pressed', String(dark));
+        }
+        apply(document);
+        document.addEventListener('DOMContentLoaded', () => apply(document));
+        document.addEventListener('astro:before-swap', event => apply(event.newDocument));
+        document.addEventListener('astro:page-load', () => apply(document));
+        system.addEventListener('change', () => apply(document));
+        document.addEventListener('click', event => {
+          if (!event.target.closest?.('[data-theme-toggle]')) return;
+          choice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('dandie-theme', choice); } catch {}
+          apply(document);
+        });
+      }
       try {
         if (localStorage.getItem('dandie-motion') === 'off') document.documentElement.dataset.motion = 'off';
       } catch { /* Motion preferences are optional when storage is unavailable. */ }
