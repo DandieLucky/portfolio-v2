@@ -79,3 +79,77 @@ html[data-motion='off'] .reveal-enabled [data-reveal],html[data-motion='off'].re
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal-enabled [data-reveal]{opacity:1;transform:none}[data-tilt]{--tilt-x:0deg!important;--tilt-y:0deg!important}}
 @media(prefers-contrast:more){:root{--muted:#454a60;--ink-2:#3d4257;--line:#a1a8bd}.site-header .header-inner,.hero-artboard,.discipline-list a,.cta-panel{background:#fff;border-color:var(--line)}}
 @media(max-width:360px){.brand-wordmark{display:none}.creative-hero h1{font-size:2.6rem}.hero-actions{gap:1rem}.site-header .header-inner{padding-inline:.8rem}}
+
+/* The screen theme uses reflections on the frame, leaving media unobscured. */
+@media screen and (prefers-contrast: no-preference) and (forced-colors: none) {
+  :root {
+    --glass: linear-gradient(126deg, #ffffffcd, #ffffff58 46%, #e7f5ff91);
+    --glass-edge: #fffffff2;
+    --bevel: inset 1px 1px 1px #fff, inset -1px -1px 2px #9cadd977,
+      inset 0 -3px 7px #d5eaff6b;
+    --shadow: 0 15px 35px -19px #35488365, 0 2px 6px #364c7714;
+    --muted: #535a72;
+    --pane: linear-gradient(132deg, #fffffff0 0%, #ffffff82 22%,
+      #ffffff42 50%, #e3ebff80 78%, #f5ffffc9 100%);
+    --optics: blur(18px) saturate(155%);
+  }
+
+  .ambient {
+    background: radial-gradient(ellipse at 86% 17%, #ccd2fc 0%, transparent 46%),
+      radial-gradient(ellipse at 12% 78%, #c2ebe5 0%, transparent 42%), #f4f4fb;
+  }
+
+  .ambient span { opacity: .68; }
+  .ambient span:nth-child(1) { background: #bba8ef; }
+  .ambient span:nth-child(2) { background: #8fdcce; }
+  .ambient span:nth-child(3) { background: #ecb7d5; }
+
+  .site-header .header-inner,
+  .site-header.is-scrolled .header-inner {
+    background: var(--pane), #f5f6fcbb;
+    border-color: var(--glass-edge);
+    box-shadow: var(--bevel), var(--shadow);
+  }
+
+  body :is(.hero-artboard, .floating-note, .portrait-composition, .cta-panel,
+    .project-card, .case-meta, .case-side-inner, .v2-portrait-stage,
+    .v2-profile-facts, .v2-skill, .v2-email-block, .v2-channel,
+    .v2-contact-cv, .v2-experiment),
+  .discipline-list a {
+    background: var(--pane);
+    border-color: var(--glass-edge);
+    box-shadow: var(--bevel), var(--shadow);
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-header .header-inner, .site-header.is-scrolled .header-inner {
+      background: var(--pane), #f7f9ff42;
+    }
+
+    .site-header .header-inner, .hero-artboard, .floating-note, .cta-panel {
+      -webkit-backdrop-filter: var(--optics);
+      backdrop-filter: var(--optics);
+    }
+  }
+
+  .btn--ink {
+    background: linear-gradient(150deg, #7566bd, #534394 60%, #6353a8);
+    box-shadow: inset 0 1px 2px #ffffffb3, inset 0 -2px 3px #43317280,
+      0 6px 15px -5px #61539d70;
+  }
+
+  @media (max-width: 800px) {
+    .nav.is-open {
+      background: var(--pane), #f5f6fcf0;
+      box-shadow: var(--bevel), var(--shadow);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    :root {
+      --pane: linear-gradient(#f9faff, #f9faff);
+      --glass: #fafbff;
+      --optics: none;
+    }
+  }
+}
